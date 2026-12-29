@@ -120,73 +120,31 @@
             max-width: 82vw;
         }
         /* ==================== 多主题样式覆盖 ==================== */
-        /* 1. 中国新年（贺岁红金） */
+        /* 1. 中国新年（贺岁红金 · 喜庆增强版） */
         body.theme-newyear {
-            background: radial-gradient(ellipse at 50% 38%, #8F1119 0%, #4D060B 52%, #240205 100%);
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(251, 191, 36, 0.28) 0%, transparent 45%),
+                radial-gradient(ellipse at 50% 42%, #B91C1C 0%, #7F1D1D 48%, #3B0709 100%);
         }
         body.theme-newyear .text-gold-gradient {
-            background: linear-gradient(135deg, #FFF7D6 0%, #FDE047 35%, #F59E0B 78%, #DC2626 100%);
+            background: linear-gradient(135deg, #FFFBEB 0%, #FEF08A 32%, #F59E0B 72%, #EA580C 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 32px rgba(251, 191, 36, 0.35);
+            text-shadow: 0 0 36px rgba(253, 224, 71, 0.48);
         }
         body.theme-newyear .glass-panel {
-            background: rgba(68, 10, 14, 0.82);
-            border-color: rgba(251, 191, 36, 0.38);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(254, 240, 138, 0.18);
+            background: rgba(88, 12, 16, 0.8);
+            border-color: rgba(253, 224, 71, 0.5);
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.72), 0 0 24px rgba(220, 38, 38, 0.22), inset 0 1px 0 rgba(254, 240, 138, 0.26);
         }
         body.theme-newyear .btn-gold {
-            background: linear-gradient(135deg, #FDE047 0%, #F59E0B 45%, #B91C1C 100%);
+            background: linear-gradient(135deg, #FEF08A 0%, #F59E0B 42%, #DC2626 100%);
             color: #FFFBEB;
-            border-color: rgba(254, 240, 138, 0.6);
-            box-shadow: 0 0 28px rgba(245, 158, 11, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+            border-color: rgba(254, 240, 138, 0.75);
+            box-shadow: 0 0 32px rgba(251, 191, 36, 0.65), inset 0 1px 3px rgba(255, 255, 255, 0.65);
         }
         body.theme-newyear .btn-gold:hover {
-            box-shadow: 0 0 42px rgba(251, 191, 36, 0.85), inset 0 2px 4px rgba(255, 255, 255, 0.65);
-        }
-
-        /* 2. 黑金盛典（暗夜奢华） */
-        body.theme-gold {
-            background: radial-gradient(ellipse at 50% 38%, #292011 0%, #120E07 55%, #050402 100%);
-        }
-        body.theme-gold .text-gold-gradient {
-            background: linear-gradient(135deg, #FFFBEB 0%, #FCD34D 40%, #D97706 85%, #92400E 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 32px rgba(245, 158, 11, 0.3);
-        }
-        body.theme-gold .glass-panel {
-            background: rgba(18, 14, 7, 0.84);
-            border-color: rgba(217, 119, 6, 0.38);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(253, 230, 138, 0.14);
-        }
-        body.theme-gold .btn-gold {
-            background: linear-gradient(135deg, #FDE68A 0%, #D97706 55%, #78350F 100%);
-            color: #FFFBEB;
-            border-color: rgba(253, 230, 138, 0.55);
-            box-shadow: 0 0 28px rgba(217, 119, 6, 0.5);
-        }
-
-        /* 3. 星际紫金（赛博幻紫） */
-        body.theme-purple {
-            background: radial-gradient(ellipse at 50% 38%, #3B1259 0%, #190729 52%, #090212 100%);
-        }
-        body.theme-purple .text-gold-gradient {
-            background: linear-gradient(135deg, #FDF4FF 0%, #E879F9 38%, #A855F7 75%, #6366F1 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 32px rgba(217, 70, 239, 0.35);
-        }
-        body.theme-purple .glass-panel {
-            background: rgba(25, 7, 41, 0.82);
-            border-color: rgba(192, 132, 252, 0.38);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(245, 208, 254, 0.14);
-        }
-        body.theme-purple .btn-gold {
-            background: linear-gradient(135deg, #E879F9 0%, #9333EA 50%, #4338CA 100%);
-            color: #FAF5FF;
-            border-color: rgba(233, 213, 255, 0.5);
-            box-shadow: 0 0 28px rgba(168, 85, 247, 0.55);
+            box-shadow: 0 0 48px rgba(253, 224, 71, 0.92), inset 0 2px 4px rgba(255, 255, 255, 0.75);
         }
     </style>
 </head>
@@ -362,7 +320,7 @@
                 </div>
                 <div>
                     <label class="block text-xs text-slate-300 mb-2">视觉主题</label>
-                    <div id="themeSelectorGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+                    <div id="themeSelectorGrid" class="grid grid-cols-2 gap-2"></div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div class="p-3 rounded-2xl bg-[#030712]/50 border border-blue-500/25 space-y-2">
@@ -745,7 +703,7 @@
         const THEMES = {
             royal: {
                 id: 'royal',
-                name: '皇家星耀',
+                name: '蓝色主题',
                 icon: '💠',
                 swatch: 'linear-gradient(135deg, #38BDF8, #3B82F6, #0B2C8A)',
                 starColor: 'rgba(186, 230, 253, ',
@@ -760,48 +718,18 @@
             },
             newyear: {
                 id: 'newyear',
-                name: '中国新年',
+                name: '新年主题',
                 icon: '🧧',
-                swatch: 'linear-gradient(135deg, #FDE047, #DC2626, #7F1D1D)',
+                swatch: 'linear-gradient(135deg, #FEF08A, #F59E0B, #DC2626)',
                 starColor: 'rgba(254, 240, 138, ',
-                crescentStops: ['rgba(251, 191, 36, 0.08)', 'rgba(245, 158, 11, 0.7)', '#FDE047'],
-                crescentGlow: '#FDE047',
-                crescentGlowIdle: '#B91C1C',
+                crescentStops: ['rgba(254, 240, 138, 0.14)', 'rgba(245, 158, 11, 0.8)', '#FEF08A'],
+                crescentGlow: '#FEF08A',
+                crescentGlowIdle: '#DC2626',
                 nameFront: 'rgba(255, 251, 235, ',
                 nameMid: 'rgba(253, 224, 71, ',
-                nameBack: 'rgba(248, 113, 113, ',
+                nameBack: 'rgba(251, 146, 60, ',
                 idColor: 'rgba(254, 240, 138, ',
-                confetti: ['#FDE047', '#F59E0B', '#EF4444', '#DC2626', '#FFF7D6', '#F97316', '#FFD700']
-            },
-            gold: {
-                id: 'gold',
-                name: '黑金盛典',
-                icon: '👑',
-                swatch: 'linear-gradient(135deg, #FDE68A, #D97706, #1C1917)',
-                starColor: 'rgba(253, 230, 138, ',
-                crescentStops: ['rgba(251, 191, 36, 0.06)', 'rgba(217, 119, 6, 0.65)', '#FDE68A'],
-                crescentGlow: '#FCD34D',
-                crescentGlowIdle: '#92400E',
-                nameFront: 'rgba(255, 251, 235, ',
-                nameMid: 'rgba(252, 211, 77, ',
-                nameBack: 'rgba(217, 119, 6, ',
-                idColor: 'rgba(253, 230, 138, ',
-                confetti: ['#FFFBEB', '#FDE68A', '#F59E0B', '#D97706', '#FFD700', '#E6BE8A']
-            },
-            purple: {
-                id: 'purple',
-                name: '星际紫金',
-                icon: '🔮',
-                swatch: 'linear-gradient(135deg, #E879F9, #9333EA, #312E81)',
-                starColor: 'rgba(245, 208, 254, ',
-                crescentStops: ['rgba(232, 121, 249, 0.06)', 'rgba(168, 85, 247, 0.65)', '#E879F9'],
-                crescentGlow: '#E879F9',
-                crescentGlowIdle: '#6B21A8',
-                nameFront: 'rgba(250, 245, 255, ',
-                nameMid: 'rgba(232, 121, 249, ',
-                nameBack: 'rgba(168, 85, 247, ',
-                idColor: 'rgba(216, 180, 254, ',
-                confetti: ['#FDF4FF', '#E879F9', '#A855F7', '#6366F1', '#FDE047', '#F8FAFC']
+                confetti: ['#FEF08A', '#FDE047', '#F59E0B', '#EF4444', '#DC2626', '#FFFBEB', '#FFD700']
             }
         };
 
@@ -811,9 +739,9 @@
 
         function applyTheme() {
             const t = getTheme();
-            document.body.classList.remove('theme-newyear', 'theme-gold', 'theme-purple');
-            if (t.id !== 'royal') {
-                document.body.classList.add(`theme-${t.id}`);
+            document.body.classList.remove('theme-newyear');
+            if (t.id === 'newyear') {
+                document.body.classList.add('theme-newyear');
             }
             const iconEl = document.getElementById('themeCycleIcon');
             const textEl = document.getElementById('themeCycleText');
@@ -2084,9 +2012,10 @@
             const w = window.innerWidth;
             const h = window.innerHeight;
             const isRoyal = t.id === 'royal';
+            const isNewYear = t.id === 'newyear';
             bgStarCtx.clearRect(0, 0, w, h);
 
-            // 1. 星星呼吸闪烁 + 皇家星耀模式下缓慢漂移
+            // 1. 星星呼吸闪烁 + 动态漂移（皇家星耀斜向流动，新年主题暖金粒子缓缓飘升）
             for (let i = 0; i < stars.length; i++) {
                 const s = stars[i];
                 s.a += s.va;
@@ -2097,10 +2026,17 @@
                     s.y += s.vy;
                     if (s.x > w + 4) s.x = -4;
                     if (s.y > h + 4) s.y = -4;
+                } else if (isNewYear) {
+                    s.y -= s.vy * 1.8 + 0.12;
+                    s.x += Math.sin(s.y * 0.015 + i) * 0.25;
+                    if (s.y < -6) {
+                        s.y = h + 6;
+                        s.x = Math.random() * w;
+                    }
                 }
 
                 bgStarCtx.beginPath();
-                bgStarCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                bgStarCtx.arc(s.x, s.y, isNewYear ? s.r * 1.25 : s.r, 0, Math.PI * 2);
                 bgStarCtx.fillStyle = `${t.starColor}${Math.max(0.05, Math.min(1, s.a))})`;
                 bgStarCtx.fill();
             }
