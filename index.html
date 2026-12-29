@@ -1264,26 +1264,30 @@
         function handleCurtainUpload(event) {
             const file = event.target.files?.[0];
             if (!file) return;
-            compressImageFile(file, 1920, 1080, 0.78, (dataUrl) => {
-                state.curtainImage = dataUrl;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                state.curtainImage = e.target.result;
                 if (saveState()) {
                     renderAudioAndCurtainControls();
-                    showAlert('幕布已上传', '图片已自动压缩并保存，您可以在右上角点击「幕布」随时展示开场幕布。');
+                    showAlert('幕布已上传', '高清原图已加载，您可以在右上角点击「幕布」随时展示开场幕布。');
                 }
-            });
+            };
+            reader.readAsDataURL(file);
             event.target.value = '';
         }
 
         function handlePrizeImageUpload(event, idx) {
             const file = event.target.files?.[0];
             if (!file) return;
-            compressImageFile(file, 1280, 960, 0.8, (dataUrl) => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
                 if (draftPrizes[idx]) {
-                    draftPrizes[idx].image = dataUrl;
+                    draftPrizes[idx].image = e.target.result;
                     renderPrizeEditorList();
                     scheduleAutoSave();
                 }
-            });
+            };
+            reader.readAsDataURL(file);
             event.target.value = '';
         }
 
@@ -1312,14 +1316,15 @@
                 }
             }
             if (saveState()) {
-                closeModal('settingsModal');
                 renderUI();
+                notifyAutoSaved();
+                closeModal('settingsModal');
             }
         }
 
         function exportConfigJSON() {
-            const payload = JSON.stringify(state, null, 2);
-            const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
+            const dataStr = JSON.stringify(state, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
@@ -1334,16 +1339,16 @@
             const reader = new FileReader();
             reader.onload = (e) => {
                 try {
-                    const parsed = JSON.parse(e.target.result);
-                    if (!parsed || typeof parsed !== 'object') throw new Error('格式错误');
-                    state = { ...state, ...parsed };
+                    const imported = JSON.parse(e.target.result);
+                    if (!imported || typeof imported !== 'object') throw new Error('格式无效');
+                    state = { ...state, ...imported };
                     if (saveState()) {
                         renderSettingsModal();
                         renderUI();
-                        showAlert('导入成功', '整套配置（标题、奖项、图片、名单与权重）已成功恢复并保存！');
+                        showAlert('导入成功', '配置、奖项、名单与权重已导入并自动保存。');
                     }
                 } catch (err) {
-                    showAlert('导入失败', '请选择由本系统导出的有效 JSON 配置文件。');
+                    showAlert('导入失败', 'JSON 配置文件格式有误，请检查后重试。');
                 }
             };
             reader.readAsText(file, 'utf-8');
